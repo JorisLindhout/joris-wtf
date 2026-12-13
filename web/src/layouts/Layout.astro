@@ -27,14 +27,16 @@ const canonical = new URL(pathname, Astro.site);
 const ogImage = absoluteUrl(ogImageOverride ?? seo.ogImage, canonical);
 const ogAlt = ogImageAlt ?? seo.ogImageAlt;
 const jsonLd = serializeJsonLd(jsonLdGraph(canonical, seo, projects, project));
-const googleAnalyticsId = import.meta.env.PUBLIC_GOOGLE_ANALYTICS_ID;
+const isStaging = import.meta.env.PUBLIC_SITE_ENV === 'staging';
+const googleAnalyticsId = isStaging ? undefined : import.meta.env.PUBLIC_GOOGLE_ANALYTICS_ID;
+const robotsContent = robots ?? (isStaging ? 'noindex, nofollow' : undefined);
 const gtagLoader = googleAnalyticsId
 	? `https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(googleAnalyticsId)}`
 	: '';
 const gtagBoot = googleAnalyticsId
 	? `(() => {
 	const host = location.hostname;
-	if (host === 'localhost' || host === '127.0.0.1') return;
+	if (host === 'localhost' || host === '127.0.0.1' || host.endsWith('.workers.dev')) return;
 	const src = ${JSON.stringify(gtagLoader)};
 	const id = ${JSON.stringify(googleAnalyticsId)};
 	let loaded = false;
@@ -109,7 +111,7 @@ const gtagBoot = googleAnalyticsId
 		<meta name="theme-color" content={SITE_THEME_COLOR} />
 		<meta name="author" content={seo.title} />
 		<meta name="description" content={documentDescription} />
-		{robots ? <meta name="robots" content={robots} /> : null}
+		{robotsContent ? <meta name="robots" content={robotsContent} /> : null}
 		<meta name="generator" content={Astro.generator} />
 		<link rel="canonical" href={canonical} />
 		<link rel="sitemap" href="/sitemap-index.xml" />

@@ -1,0 +1,24 @@
+name: Reset staging
+
+on:
+  pull_request:
+    types: [closed]
+    branches: [main]
+
+jobs:
+  reset:
+    if: >
+      github.event.pull_request.merged == true &&
+      github.event.pull_request.head.ref == 'staging'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - name: Fast-forward staging to main
+        run: |
+          git fetch origin main
+          git checkout -B staging origin/main
+          git push --force origin staging

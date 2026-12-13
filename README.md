@@ -45,6 +45,24 @@ Publishing in Studio rebuilds production. A Sanity webhook (`cloudflare-rebuild`
 
 The Deploy Hook URL is the credential. Keep it in Sanity’s webhook settings only; never commit it. Draft edits should not trigger a rebuild.
 
+## Dependency maintenance
+
+Monthly Renovate runs as a GitHub Action (no Mend app): `.github/workflows/renovate.yml` on the 1st of each month, plus manual **Run workflow**.
+
+- Non-major npm updates (and lockfile maintenance) open against `staging`, automerge when CI is green, then deploy to the obscure Worker `joris-wtf-staging` (`*.workers.dev` only — no custom domain).
+- Check that staging Worker, then open a PR **staging → main** to promote. After that merge, `.github/workflows/reset-staging.yml` resets `staging` to `main`.
+- Major updates open as separate PRs to `main` with labels `dependencies` and `major`. Review those yourself; they never automerge onto staging.
+- CI only gates `web/`. Studio may appear in the same Renovate PR (separate lockfile) but is not built or deployed by this flow.
+
+**Staging isolation:** staging builds set `PUBLIC_SITE_ENV=staging` and omit `PUBLIC_GOOGLE_ANALYTICS_ID`. The site skips gtag on staging / `*.workers.dev`, serves `Disallow: /` in `robots.txt`, adds `noindex, nofollow`, and ships `X-Robots-Tag` on assets. Staging still reads the production Sanity dataset. Production GA stays a Cloudflare Workers Builds build-time env (`PUBLIC_GOOGLE_ANALYTICS_ID`); do not remove it from the prod build config.
+
+**One-time setup**
+
+1. Create branch `staging` from `main` and push it.
+2. Repo secret `RENOVATE_TOKEN`: fine-grained PAT with Contents + Pull requests (so Renovate PRs re-trigger CI). Renew before it expires or monthly runs stop silently.
+3. Repo secrets `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` for staging deploys.
+4. First Renovate run (use **workflow_dispatch**) may open one grouped non-major PR plus many major PRs — expected one-time noise.
+
 ## URLs
 
 `/` is the field. Each published project is also `https://joris.wtf/{slug}` — same field, that project’s first-board tile centered and focused. The HTML list links to those paths; field tiles still go to the project’s destination URL.
