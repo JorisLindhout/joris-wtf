@@ -29,7 +29,7 @@
 		"esbuild": true
 	},
 	"devDependencies": {
-		"@astrojs/check": "^0.9.12",
+		"@astrojs/check": "^0.9.10",
 		"@axe-core/playwright": "^4.14.1",
 		"@playwright/test": "^1.66.0",
 		"svelte-check": "^4.8.0",
