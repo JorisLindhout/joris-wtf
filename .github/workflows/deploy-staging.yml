@@ -25,6 +25,8 @@ jobs:
           cache: npm
           cache-dependency-path: web/package-lock.json
       - run: npm ci
+      - name: Install Linux native CSS deps (lockfile may be macOS-generated)
+        run: npm install --no-save lightningcss-linux-x64-gnu
       - run: npm run build
       - name: Block indexing on staging assets
         run: |

@@ -14,6 +14,6 @@
 		"typegen": "npm run typegen --prefix studio"
 	},
 	"engines": {
-		"node": ">=22.12.0"
+		"node": ">=22.24.0"
 	}
 }

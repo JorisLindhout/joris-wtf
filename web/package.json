@@ -3,7 +3,7 @@
 	"type": "module",
 	"version": "0.0.1",
 	"engines": {
-		"node": ">=22.12.0"
+		"node": ">=22.24.0"
 	},
 	"scripts": {
 		"dev": "astro dev --host",
@@ -16,24 +16,27 @@
 		"deploy": "npm run build && wrangler deploy"
 	},
 	"dependencies": {
-		"@astrojs/svelte": "^9.0.1",
-		"@sanity/astro": "^3.3.1",
-		"@sanity/client": "^8.6.1",
-		"@sanity/image-url": "^2.1.1",
-		"astro": "^7.3.2",
-		"groq": "^5.11.0",
-		"svelte": "^5.57.0",
+		"@astrojs/svelte": "^9.1.7",
+		"@sanity/astro": "^3.6.2",
+		"@sanity/client": "^8.18.0",
+		"@sanity/image-url": "^2.2.0",
+		"astro": "^7.5.1",
+		"groq": "^5.31.2",
+		"svelte": "^5.61.0",
 		"typescript": "^6.0.3"
+	},
+	"overrides": {
+		"@astrojs/language-server": "2.16.7"
 	},
 	"allowScripts": {
 		"esbuild": true
 	},
 	"devDependencies": {
 		"@astrojs/check": "^0.9.10",
-		"@axe-core/playwright": "^4.13.0",
-		"@playwright/test": "^1.63.0",
-		"svelte-check": "^4.7.6",
-		"vitest": "^5.0.0",
-		"wrangler": "^4.131.1"
+		"@axe-core/playwright": "^4.14.1",
+		"@playwright/test": "^1.66.0",
+		"svelte-check": "^4.8.0",
+		"vitest": "^5.1.2",
+		"wrangler": "^4.173.1"
 	}
 }
