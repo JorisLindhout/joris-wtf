@@ -1,8 +1,15 @@
 {
 	"$schema": "https://docs.renovatebot.com/renovate-schema.json",
-	"extends": ["config:recommended"],
-	"baseBranches": ["main", "staging"],
+	"extends": [
+		"config:recommended"
+	],
+	"baseBranches": [
+		"main",
+		"staging"
+	],
 	"rangeStrategy": "bump",
+	"prHourlyLimit": 0,
+	"prConcurrentLimit": 10,
 	"lockFileMaintenance": {
 		"enabled": true,
 		"automerge": true
@@ -10,38 +17,75 @@
 	"packageRules": [
 		{
 			"description": "Group non-major npm updates on staging and automerge after CI",
-			"matchBaseBranches": ["staging"],
-			"matchManagers": ["npm"],
-			"matchUpdateTypes": ["minor", "patch", "pin", "digest"],
+			"matchBaseBranches": [
+				"staging"
+			],
+			"matchManagers": [
+				"npm"
+			],
+			"matchUpdateTypes": [
+				"minor",
+				"patch",
+				"pin",
+				"digest"
+			],
 			"groupName": "non-major dependencies",
 			"automerge": true,
-			"labels": ["dependencies"]
+			"labels": [
+				"dependencies"
+			]
 		},
 		{
 			"description": "Keep majors off staging so promote PRs stay non-major only",
-			"matchBaseBranches": ["staging"],
-			"matchUpdateTypes": ["major"],
+			"matchBaseBranches": [
+				"staging"
+			],
+			"matchUpdateTypes": [
+				"major"
+			],
 			"enabled": false
 		},
 		{
 			"description": "Non-majors land on staging first, not main",
-			"matchBaseBranches": ["main"],
-			"matchManagers": ["npm"],
-			"matchUpdateTypes": ["minor", "patch", "pin", "digest"],
+			"matchBaseBranches": [
+				"main"
+			],
+			"matchManagers": [
+				"npm"
+			],
+			"matchUpdateTypes": [
+				"minor",
+				"patch",
+				"pin",
+				"digest"
+			],
 			"enabled": false
 		},
 		{
 			"description": "Disable lockfile maintenance on main",
-			"matchBaseBranches": ["main"],
-			"matchUpdateTypes": ["lockFileMaintenance"],
+			"matchBaseBranches": [
+				"main"
+			],
+			"matchUpdateTypes": [
+				"lockFileMaintenance"
+			],
 			"enabled": false
 		},
 		{
 			"description": "Majors on main for manual review",
-			"matchBaseBranches": ["main"],
-			"matchManagers": ["npm"],
-			"matchUpdateTypes": ["major"],
-			"labels": ["dependencies", "major"]
+			"matchBaseBranches": [
+				"main"
+			],
+			"matchManagers": [
+				"npm"
+			],
+			"matchUpdateTypes": [
+				"major"
+			],
+			"labels": [
+				"dependencies",
+				"major"
+			]
 		}
 	]
 }
