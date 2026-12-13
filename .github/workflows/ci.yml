@@ -23,6 +23,8 @@ jobs:
           cache: npm
           cache-dependency-path: web/package-lock.json
       - run: npm ci
+      - name: Install Linux native CSS deps (lockfile may be macOS-generated)
+        run: npm install --no-save lightningcss-linux-x64-gnu
       - run: npx playwright install --with-deps chromium
       - run: npm run check
       - run: npm run test:unit
