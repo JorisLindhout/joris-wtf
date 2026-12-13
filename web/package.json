@@ -21,7 +21,7 @@
 		"@sanity/client": "^8.6.1",
 		"@sanity/image-url": "^2.1.1",
 		"astro": "^7.3.2",
-		"groq": "^5.11.0",
+		"groq": "^7.0.0",
 		"svelte": "^5.57.0",
 		"typescript": "^6.0.3"
 	},
