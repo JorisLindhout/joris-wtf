@@ -72,6 +72,12 @@
 			"enabled": false
 		},
 		{
+			"description": "@astrojs/check 0.9.12 breaks astro check in CI (astro2tsx WASM); stay on 0.9.10",
+			"matchManagers": ["npm"],
+			"matchPackageNames": ["@astrojs/check"],
+			"allowedVersions": "<0.9.11"
+		},
+		{
 			"description": "Majors on main for manual review",
 			"matchBaseBranches": [
 				"main"
