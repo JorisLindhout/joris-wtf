@@ -5,7 +5,6 @@
 	"rangeStrategy": "bump",
 	"lockFileMaintenance": {
 		"enabled": true,
-		"matchBaseBranches": ["staging"],
 		"automerge": true
 	},
 	"packageRules": [
@@ -29,6 +28,12 @@
 			"matchBaseBranches": ["main"],
 			"matchManagers": ["npm"],
 			"matchUpdateTypes": ["minor", "patch", "pin", "digest"],
+			"enabled": false
+		},
+		{
+			"description": "Disable lockfile maintenance on main",
+			"matchBaseBranches": ["main"],
+			"matchUpdateTypes": ["lockFileMaintenance"],
 			"enabled": false
 		},
 		{
