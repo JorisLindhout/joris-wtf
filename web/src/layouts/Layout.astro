@@ -33,6 +33,8 @@ const gtagLoader = googleAnalyticsId
 	: '';
 const gtagBoot = googleAnalyticsId
 	? `(() => {
+	const host = location.hostname;
+	if (host === 'localhost' || host === '127.0.0.1') return;
 	const src = ${JSON.stringify(gtagLoader)};
 	const id = ${JSON.stringify(googleAnalyticsId)};
 	let loaded = false;
