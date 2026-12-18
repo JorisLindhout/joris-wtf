@@ -96,6 +96,32 @@
 		return cellFullyInViewport(x, y, camX, camY, width, height, current);
 	}
 
+	/**
+	 * Overflow cells repeat projects, so only the first on-screen cell for each
+	 * project is exposed to assistive tech and Tab. Fully visible cells win.
+	 * Values are `${x},${y}` cell keys.
+	 */
+	const exposedCellByProject = $derived.by(() => {
+		const byProject = new Map<string, string>();
+		if (!layout) return byProject;
+		const onScreen = visibleCells(camX, camY, width, height, layout, 0)
+			.map((cell) => ({
+				cell,
+				full: cellFullyInViewport(cell.x, cell.y, camX, camY, width, height, layout),
+			}))
+			.sort((a, b) => Number(b.full) - Number(a.full));
+		for (const { cell } of onScreen) {
+			const slug = projectAt(cell.x, cell.y, layout).slug;
+			if (!byProject.has(slug)) byProject.set(slug, `${cell.x},${cell.y}`);
+		}
+		return byProject;
+	});
+
+	function isExposed(x: number, y: number, slug: string) {
+		if (x === focusX && y === focusY) return true;
+		return exposedCellByProject.get(slug) === `${x},${y}`;
+	}
+
 	onMount(() => {
 		const apply = () => {
 			width = window.innerWidth;
@@ -652,18 +678,22 @@
 				<div class="world" style:transform="translate3d({-camX}px, {-camY}px, 0)">
 					{#each cells as cell (`${cell.x}:${cell.y}`)}
 						{@const shift = tileShift(cell.x, cell.y)}
+						{@const project = projectAt(cell.x, cell.y, layout)}
+						{@const exposed = isExposed(cell.x, cell.y, project.slug)}
+						{@const focused = cell.x === focusX && cell.y === focusY}
 						<div
 							class="cell"
 							data-stretch="{shift.x.toFixed(1)},{shift.y.toFixed(1)}"
 							style:transform="translate3d({cell.x * layout.cellW + shift.x}px, {cell.y * layout.cellH + shift.y}px, 0)"
 						>
 							<Tile
-								project={projectAt(cell.x, cell.y, layout)}
+								{project}
+								{exposed}
 								cellX={cell.x}
 								cellY={cell.y}
 								width={layout.tileW}
 								height={layout.tileH}
-								tabIndex={layout && (isTabStop(cell.x, cell.y, layout) || (cell.x === focusX && cell.y === focusY)) ? 0 : -1}
+								tabIndex={exposed && (isTabStop(cell.x, cell.y, layout) || focused) ? 0 : -1}
 								loading="eager"
 								fetchpriority={(focusSlug ? cell.x === focusX && cell.y === focusY : cell.x === 0 && cell.y === 0)
 									? 'high'

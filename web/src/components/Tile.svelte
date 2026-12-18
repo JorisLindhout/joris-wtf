@@ -8,6 +8,7 @@
 		cellY,
 		width,
 		height,
+		exposed = true,
 		tabIndex = -1,
 		loading = 'lazy',
 		fetchpriority = 'auto',
@@ -17,6 +18,8 @@
 		cellY: number;
 		width: number;
 		height: number;
+		/** False for repeated copies of a project already exposed elsewhere on screen. */
+		exposed?: boolean;
 		tabIndex?: number;
 		loading?: 'lazy' | 'eager';
 		fetchpriority?: 'high' | 'low' | 'auto';
@@ -49,6 +52,7 @@
 	class="tile"
 	data-cell="{cellX},{cellY}"
 	data-slug={project.slug}
+	aria-hidden={exposed ? undefined : 'true'}
 	style:width="{width}px"
 	style:height="{height}px"
 >
